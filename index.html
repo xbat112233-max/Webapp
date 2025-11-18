@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกการใช้งานเครื่องมือ</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome สำหรับไอคอนไฟ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- ส่วนของ Login Page -->
+    <div id="loginPage" class="login-container">
+        <h1>เข้าสู่ระบบ</h1>
+        <div class="login-form">
+            <div class="form-group">
+                <label for="username">ชื่อผู้ใช้:</label>
+                <input type="text" id="username" placeholder="กรอกชื่อผู้ใช้">
+            </div>
+            <div class="form-group">
+                <label for="password">รหัสผ่าน:</label>
+                <input type="password" id="password" placeholder="กรอกรหัสผ่าน">
+            </div>
+            <button id="loginButton" class="btn login-btn">เข้าสู่ระบบ</button>
+            <p id="loginMessage" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- ส่วนของ Application หลัก (จะแสดงเมื่อ Login สำเร็จ) -->
+    <div id="appContainer" class="container hidden">
+        <div class="header-app">
+            <h1>บันทึกการใช้งานเครื่องมือ</h1>
+            <div class="user-info">
+                <span id="loggedInUser"></span>
+                <button id="logoutButton" class="btn logout-btn">ออกจากระบบ</button>
+            </div>
+        </div>
+
+        <!-- NEW: parameter-selection มาก่อน -->
+        <div class="parameter-selection section-box">
+            <label for="parameterSelector">เลือก Parameter/Test:</label>
+            <select id="parameterSelector"> <!-- ลบ disabled ออกจาก HTML เพราะ JS จะจัดการเอง -->
+                <option value="" disabled selected>กรุณาเลือก Parameter</option>
+            </select>
+            <p id="selectedParameterDisplay">Parameter ที่เลือก: <span>-</span></p>
+        </div>
+
+        <!-- NEW: instrument-selection มาทีหลัง -->
+        <div class="instrument-selection section-box">
+            <label for="instrumentSelector">เลือกเครื่องมือ:</label>
+            <select id="instrumentSelector" disabled> <!-- เพิ่ม disabled ให้ instrumentSelector ใน HTML เพราะมันควร disabled จนกว่าจะเลือก parameter -->
+                <option value="" disabled selected>กรุณาเลือกเครื่องมือ</option>
+            </select>
+            <p id="selectedInstrumentDisplay">เครื่องมือที่เลือก: <span>-</span></p>
+        </div>
+
+        <div class="status-section section-box">
+            <div class="status-indicator">
+                <i class="fas fa-lightbulb off" id="generalLightbulbIcon"></i>
+                <span id="generalStatusText">ยังไม่มีเครื่องมือใดทำงาน</span>
+            </div>
+            <div class="controls">
+                <button id="startButton" class="btn start-btn" disabled>เริ่มใช้งานเครื่องมือที่เลือก</button>
+            </div>
+        </div>
+
+        <h2>เครื่องมือที่กำลังใช้งาน</h2>
+        <div class="running-instruments-section section-box">
+            <div id="runningInstrumentsContainer">
+                <p id="noRunningInstrumentsMessage">ยังไม่มีเครื่องมือใดกำลังทำงาน</p>
+            </div>
+        </div>
+
+        <h2>ประวัติการใช้งาน</h2>
+        <div class="history-section section-box">
+            <ul id="usageHistoryList">
+                <li>ไม่มีประวัติการใช้งาน</li>
+            </ul>
+            <div class="history-export-controls">
+                <div class="export-dropdown-group">
+                    <label for="exportInstrumentFilter">Export ประวัติของเครื่องมือ:</label>
+                    <select id="exportInstrumentFilter">
+                        <option value="all" selected>-- ทั้งหมด --</option>
+                    </select>
+                </div>
+                <div class="export-buttons">
+                    <button id="exportViewAllButton" class="btn download-btn">Export (View)</button>
+                    <button id="exportSystemAllButton" class="btn download-btn">Export (System)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+/* General Body and Container Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* ใช้ Font ที่ดูทันสมัยขึ้น */
+    background-color: #eef2f7; /* สีพื้นหลังอ่อนลง */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* จัดให้เนื้อหาอยู่ด้านบนสุดของหน้าจอ */
+    min-height: 100vh;
+    color: #333; /* สีข้อความทั่วไป */
+}
+
+/* Main App Container */
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px; /* ขอบโค้งมนมากขึ้น */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* เงาที่ดูนุ่มนวลขึ้น */
+    width: 100%;
+    max-width: 800px; /* เพิ่มความกว้างสูงสุดเล็กน้อย */
+}
+
+h1, h2 {
+    color: #2c3e50; /* สีหัวข้อเข้มขึ้น */
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600; /* ตัวหนาปานกลาง */
+}
+
+/* Hidden Class for Toggling Visibility */
+.hidden {
+    display: none !important;
+}
+
+/* Section Box Styling (for Instrument, Parameter, Status, Running Instruments, History) */
+.section-box {
+    margin-bottom: 30px; /* เพิ่มระยะห่างระหว่างส่วน */
+    padding: 25px; /* เพิ่ม padding ภายในกล่อง */
+    border: 1px solid #e0e6ed; /* สีขอบอ่อนลง */
+    border-radius: 10px; /* ขอบโค้งมน */
+    background-color: #fcfdff; /* สีพื้นหลังกล่องอ่อนมาก */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* เงาเล็กน้อย */
+}
+
+/* --- Login Page Styles --- */
+.login-container {
+    background-color: #ffffff;
+    padding: 50px; /* เพิ่ม padding */
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* เงาที่ชัดเจนขึ้น */
+    width: 100%;
+    max-width: 450px; /* เพิ่มความกว้าง */
+    text-align: center;
+}
+
+.login-container h1 {
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-size: 2em; /* ขนาดใหญ่ขึ้น */
+}
+
+.login-form .form-group {
+    margin-bottom: 25px; /* เพิ่มระยะห่าง */
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 10px; /* เพิ่มระยะห่าง */
+    font-weight: 600;
+    color: #555;
+    font-size: 1.1em;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    width: calc(100% - 24px); /* ปรับให้เข้ากับ padding ใหม่ */
+    padding: 12px; /* เพิ่ม padding */
+    border: 1px solid #dcdcdc; /* สีขอบอ่อนลง */
+    border-radius: 6px; /* ขอบโค้งมนขึ้น */
+    font-size: 1.05em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px; /* เพิ่ม padding */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px; /* ขอบโค้งมนขึ้น */
+    font-size: 1.2em; /* ขนาดใหญ่ขึ้น */
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* มี animation เล็กน้อย */
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #dc3545;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.05em;
+}
+
+/* --- App Header (after Login) --- */
+.header-app {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.header-app h1 {
+    margin: 0;
+    text-align: left;
+    font-size: 1.8em;
+    color: #2c3e50;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#loggedInUser {
+    font-weight: bold;
+    color: #007bff;
+    font-size: 1.1em;
+}
+
+.logout-btn {
+    padding: 8px 15px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #5a6268;
+}
+
+/* --- Dropdown Selectors (Instrument & Parameter) --- */
+.instrument-selection, .parameter-selection {
+    text-align: center;
+}
+
+.instrument-selection label, .parameter-selection label {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #555;
+    margin-right: 10px;
+}
+
+#instrumentSelector, #parameterSelector {
+    padding: 10px 15px; /* เพิ่ม padding */
+    border: 1px solid #ccc;
+    border-radius: 6px; /* ขอบโค้งมนขึ้น */
+    font-size: 1em;
+    min-width: 220px; /* เพิ่มความกว้าง */
+    margin-top: 8px;
+    margin-bottom: 8px;
+    background-color: #f8f8f8;
+    appearance: none; /* ซ่อนลูกศร default ของ select */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13%205.7L146.2%20202.7%2018.7%2075.1a17.6%2017.6%200%200%200-25.5%200%2017.6%2017.6%200%200%200%200%2025.5l130.4%20130.4c6.8%206.8%2017.7%206.8%2024.5%200l130.4-130.4a17.6%2017.6%200%200%200%200-25.5z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+}
+
+#selectedInstrumentDisplay, #selectedParameterDisplay {
+    margin-top: 15px;
+    font-size: 1.1em;
+    color: #333;
+    font-weight: bold;
+}
+
+#selectedInstrumentDisplay span, #selectedParameterDisplay span {
+    color: #007bff;
+}
+
+/* --- General Status Section (Lightbulb) --- */
+.status-section {
+    text-align: center;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.status-indicator i {
+    font-size: 3.5em; /* ขนาดใหญ่ขึ้น */
+    margin-right: 20px;
+    transition: color 0.3s ease-in-out;
+}
+
+.status-indicator i.off {
+    color: #a0a0a0; /* สีเทาเข้มขึ้นเมื่อปิด */
+}
+
+.status-indicator i.on {
+    color: #28a745;
+    text-shadow: 0 0 15px rgba(40, 167, 69, 0.8); /* เงาไฟชัดขึ้น */
+}
+
+#generalStatusText {
+    font-size: 1.6em; /* ขนาดใหญ่ขึ้น */
+    font-weight: 700;
+    color: #444;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* เพิ่มระยะห่าง */
+}
+
+.btn {
+    padding: 12px 28px; /* เพิ่ม padding */
+    border: none;
+    border-radius: 8px; /* ขอบโค้งมนขึ้น */
+    cursor: pointer;
+    font-size: 1.15em; /* ขนาดใหญ่ขึ้น */
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.start-btn {
+    background-color: #28a745; /* สีเขียวสำหรับปุ่มเริ่ม */
+    color: white;
+}
+
+.start-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.start-btn:disabled {
+    background-color: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- Running Instruments Section (Cards) --- */
+.running-instruments-section {
+    min-height: 50px;
+}
+
+#runningInstrumentsContainer {
+    padding-top: 10px;
+}
+
+.running-instrument-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px; /* เพิ่ม padding */
+    margin-bottom: 12px; /* เพิ่มระยะห่าง */
+    border: 1px solid #b3e0c0; /* สีขอบอ่อนลง */
+    border-left: 6px solid #28a745; /* สีเขียวบ่งบอกว่าทำงาน, หนาขึ้น */
+    border-radius: 10px; /* ขอบโค้งมน */
+    background-color: #e6f7ed; /* สีพื้นหลังอ่อนลง */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08); /* เงาที่ชัดเจนขึ้น */
+    transition: transform 0.2s ease;
+}
+
+.running-instrument-card:hover {
+    transform: translateY(-3px); /* มี animation เล็กน้อยเมื่อ hover */
+}
+
+.running-instrument-card.stopping {
+    border-left: 6px solid #ffc107;
+    background-color: #fff8e6;
+}
+
+.running-instrument-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.running-instrument-info i {
+    font-size: 1.8em; /* ขนาดใหญ่ขึ้น */
+    color: #28a745;
+    margin-right: 15px;
+}
+
+.running-instrument-info .details {
+    display: flex;
+    flex-direction: column;
+}
+
+.running-instrument-info .instrument-name {
+    font-weight: 700; /* ตัวหนาขึ้น */
+    color: #1a5e2a; /* สีเข้มขึ้น */
+    font-size: 1.2em; /* ขนาดใหญ่ขึ้น */
+}
+
+.running-instrument-info .parameter-name {
+    font-size: 0.95em; /* ขนาดใหญ่ขึ้นเล็กน้อย */
+    color: #388e3c;
+    margin-top: 3px; /* เพิ่มระยะห่าง */
+}
+
+/* --- NEW: Style for initial duration display --- */
+.running-instrument-info .initial-duration {
+    font-size: 0.85em; /* ขนาดเล็กกว่าเล็กน้อย */
+    color: #6c757d; /* สีเทา */
+    margin-top: 2px;
+}
+
+.running-instrument-info .user-name { /* สไตล์สำหรับชื่อผู้ใช้ */
+    font-size: 0.8em; /* ขนาดเล็กกว่า Parameter */
+    color: #607d8b; /* สีเทาอมฟ้า */
+    margin-top: 2px;
+    font-style: italic; /* ตัวเอียงเล็กน้อย */
+}
+
+/* --- MODIFIED: Running Instrument Timer for Countdown --- */
+.running-instrument-timer {
+    font-size: 1.6em; /* ขนาดใหญ่ขึ้น */
+    font-weight: 700;
+    color: #007bff; /* สีน้ำเงินสำหรับเวลาถอยหลัง */
+    margin-left: 25px;
+    min-width: 90px;
+    text-align: right;
+    transition: color 0.3s ease; /* เพิ่ม transition ให้สีเปลี่ยนนุ่มนวล */
+}
+
+/* --- NEW: Countdown Timer Warning/Critical Styles --- */
+.running-instrument-timer.warning {
+    color: #ffc107; /* สีเหลืองเตือน */
+}
+
+.running-instrument-timer.critical {
+    color: #dc3545; /* สีแดงเตือน */
+    animation: pulse 1s infinite alternate; /* เพิ่ม animation */
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+
+.running-instrument-card .stop-btn-small {
+    padding: 9px 18px; /* เพิ่ม padding */
+    font-size: 0.95em; /* ขนาดใหญ่ขึ้นเล็กน้อย */
+    margin-left: 25px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.running-instrument-card .stop-btn-small:hover:not(:disabled) { /* เพิ่ม :not(:disabled) */
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.running-instrument-card .stop-btn-small:active:not(:disabled) { /* เพิ่ม :not(:disabled) */
+    transform: translateY(0);
+}
+
+.running-instrument-card .stop-btn-small:disabled { /* สไตล์สำหรับปุ่มหยุดที่ถูกปิดใช้งาน */
+    background-color: #a0a0a0; /* สีเทา */
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+
+/* --- สไตล์สำหรับปุ่มหยุดของ Admin --- */
+.running-instrument-card .stop-btn-small.admin-stop-btn {
+    background-color: #ffc107; /* สีเหลือง/ส้ม */
+    color: #333;
+    font-weight: bold;
+}
+
+.running-instrument-card .stop-btn-small.admin-stop-btn:hover:not(:disabled) {
+    background-color: #e0a800;
+}
+
+/* --- History Section --- */
+.history-section {
+    margin-top: 30px;
+}
+
+#usageHistoryList {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 20px;
+    max-height: 250px; /* เพิ่มความสูงสูงสุด */
+    overflow-y: auto;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px; /* ขอบโค้งมน */
+    background-color: #ffffff;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* เงาด้านใน */
+}
+
+#usageHistoryList li {
+    padding: 12px 18px; /* เพิ่ม padding */
+    border-bottom: 1px solid #f0f4f8; /* สีเส้นแบ่งอ่อนลง */
+    color: #444;
+    font-size: 0.98em;
+}
+
+#usageHistoryList li:last-child {
+    border-bottom: none;
+}
+
+#usageHistoryList li:nth-child(even) {
+    background-color: #f9fbfd; /* สีพื้นหลังสลับกันอ่อนลง */
+}
+
+/* --- NEW: Styles for the new export controls layout --- */
+.history-export-controls {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 15px; /* Spacing between dropdown and buttons */
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8fafd; /* Light background for the control area */
+    border-radius: 8px;
+    border: 1px solid #e0e6ed;
+}
+
+.export-dropdown-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1; /* Allow dropdown to take available space */
+    min-width: 200px; /* Minimum width for dropdown group */
+}
+
+.export-dropdown-group label {
+    font-weight: 600;
+    color: #555;
+    white-space: nowrap; /* Prevent label from wrapping */
+}
+
+#exportInstrumentFilter {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    background-color: #fefefe;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13%205.7L146.2%20202.7%2018.7%2075.1a17.6%2017.6%200%200%200-25.5%200%2017.6%2017.6%200%200%200%200%2025.5l130.4%20130.4c6.8%206.8%2017.7%206.8%2024.5%200l130.4-130.4a17.6%2017.6%200%200%200%200-25.5z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    flex-grow: 1; /* Allow dropdown to grow */
+}
+
+.export-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* Allow buttons to wrap */
+}
+
+.download-btn {
+    background-color: #5a6268; /* สีเข้มขึ้น */
+    color: white;
+    padding: 10px 15px; /* ปรับ padding */
+    border-radius: 6px;
+    font-size: 0.95em; /* ปรับขนาดฟอนต์ */
+    width: auto; /* ให้ปุ่มปรับขนาดตามเนื้อหา */
+}
+
+.download-btn:hover {
+    background-color: #495057;
+}
+
+.download-btn:disabled {
+    background-color: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+        max-width: 95%;
+    }
+    h1, h2 {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+    }
+    .section-box {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+    .status-indicator i {
+        font-size: 3em;
+    }
+    #generalStatusText {
+        font-size: 1.3em;
+    }
+    #instrumentSelector, #parameterSelector {
+        min-width: unset;
+        width: 100%;
+    }
+    .instrument-selection label, .parameter-selection label {
+        display: block;
+        margin-bottom: 5px;
+        margin-right: 0;
+    }
+    .running-instrument-card {
+        flex-direction: column; /* จัดเรียงแนวตั้งบนมือถือ */
+        align-items: flex-start;
+        padding: 12px 15px;
+    }
+    .running-instrument-info {
+        margin-bottom: 10px;
+    }
+    .running-instrument-timer {
+        align-self: flex-end; /* จัดเวลาไปทางขวา */
+        margin-left: 0;
+        margin-top: 5px;
+    }
+    .running-instrument-card .stop-btn-small {
+        align-self: flex-end; /* จัดปุ่มไปทางขวา */
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    .header-app {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .history-export-controls {
+        flex-direction: column; /* Stack vertically on small screens */
+        align-items: stretch; /* Stretch items to full width */
+    }
+    .export-dropdown-group, .export-buttons {
+        width: 100%; /* Full width */
+        min-width: unset; /* Remove min-width */
+    }
+    #exportInstrumentFilter {
+        width: 100%; /* Full width */
+    }
+    .download-btn {
+        width: 100%;
+        max-width: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px;
+        max-width: 90%;
+    }
+    .login-container h1 {
+        font-size: 1.8em;
+    }
+    .login-form label {
+        font-size: 1em;
+    }
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+        padding: 10px;
+        font-size: 0.95em;
+    }
+    .login-btn {
+        padding: 12px;
+        font-size: 1.1em;
+    }
+}

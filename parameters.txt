@@ -1,0 +1,7 @@
+Moisture,1
+Ash,1
+Protein,1
+Fat,2
+Fiber,3
+Mineral,3
+Insol,3
